@@ -1,0 +1,102 @@
+.pm-form {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  max-width: 640px;
+  font-weight: 400;
+}
+
+.pm-form *,
+.pm-form *::before,
+.pm-form *::after { box-sizing: border-box; }
+
+.pm-form__form {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px 20px;
+}
+
+.pm-form__group {
+  margin-bottom: 0;
+  grid-column: span 12;
+}
+
+.pm-form__group--w-half { grid-column: span 6; }
+.pm-form__group--w-third { grid-column: span 4; }
+.pm-form__group--w-quarter { grid-column: span 3; }
+
+.pm-form__label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 400;
+  color: #333;
+}
+
+.pm-form__required { color: #c00; }
+
+.pm-form__input,
+.pm-form__textarea,
+.pm-form__select {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-weight: 400;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #fff;
+  color: #1c1917;
+}
+
+.pm-form__radio-group { display: grid; gap: 8px; }
+
+.pm-form__radio-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 400;
+  color: #333;
+}
+
+.pm-form__help {
+  margin-top: 4px;
+  color: #666;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.pm-form__submit {
+  background: var(--cfi-submit-bg, #22c55e);
+  color: var(--cfi-submit-text, #fff);
+  border: none;
+  padding: 12px 24px;
+  font-size: 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+.pm-form__submit:hover { filter: brightness(0.92); }
+
+.pm-form__submit:disabled,
+.pm-form__submit:disabled:hover {
+  cursor: default;
+  filter: none;
+  opacity: 0.72;
+}
+
+.pm-form__message {
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 400;
+  grid-column: 1 / -1;
+}
+
+.pm-form__message.is-error { color: #c00; }
+.pm-form__message.is-success { color: #16a34a; }
+
+@media (max-width: 640px) {
+  .pm-form__group--w-half,
+  .pm-form__group--w-third,
+  .pm-form__group--w-quarter { grid-column: span 12; }
+}
