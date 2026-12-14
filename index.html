@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seven Form Builder</title>
+  <link rel="stylesheet" href="builder.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-title">
+      <p class="eyebrow">Politemail</p>
+      <h1>Seven Form Builder</h1>
+    </div>
+    <button type="button" class="button button-ghost" id="library-button" data-action="open-settings">Library URLs</button>
+  </header>
+
+  <p id="storage-warning" class="banner" hidden>This browser did not save the forms. They will disappear when the page is closed.</p>
+
+  <div class="layout">
+    <div class="editor-column">
+      <section class="panel" aria-labelledby="saved-forms-heading">
+        <div class="panel-head">
+          <h2 id="saved-forms-heading">Saved forms</h2>
+          <div class="panel-actions">
+            <button type="button" class="button button-secondary" data-action="open-load">Load embed</button>
+            <button type="button" class="button button-primary" id="create-form" data-action="create-form">Create form</button>
+          </div>
+        </div>
+        <div id="form-list" class="form-list"></div>
+      </section>
+
+      <section class="panel editor-panel" aria-label="Form editor">
+        <div id="editor"></div>
+      </section>
+    </div>
+
+    <aside class="preview-column" id="preview-column">
+      <section class="panel preview-panel" aria-labelledby="preview-heading">
+        <div class="panel-head">
+          <h2 id="preview-heading">Preview</h2>
+          <p class="muted">Stays on this page</p>
+        </div>
+        <div id="preview"></div>
+        <div id="payload" class="payload" hidden></div>
+      </section>
+    </aside>
+  </div>
+
+  <dialog id="settings-dialog" aria-labelledby="settings-heading">
+    <form method="dialog" class="dialog-card">
+      <div class="dialog-head">
+        <h2 id="settings-heading">Library URLs</h2>
+        <button type="button" class="icon-button" data-action="close-dialog" aria-label="Close">×</button>
+      </div>
+      <p class="muted">These absolute https:// links are written into every embed. A path such as <code>/assets/form.js</code> or <code>../assets/form.js</code> misses pages that live in different folders.</p>
+      <label class="stack" for="css-url">Stylesheet URL
+        <input id="css-url" type="text" inputmode="url" spellcheck="false" autocomplete="off" placeholder="https://cdn.jsdelivr.net/gh/Seven-IT-Pro/seven-form-builder@1.0.0/form.css">
+        <span class="hint" id="css-url-error"></span>
+      </label>
+      <label class="stack" for="js-url">Script URL
+        <input id="js-url" type="text" inputmode="url" spellcheck="false" autocomplete="off" placeholder="https://cdn.jsdelivr.net/gh/Seven-IT-Pro/seven-form-builder@1.0.0/form.js">
+        <span class="hint" id="js-url-error"></span>
+      </label>
+      <div class="dialog-actions">
+        <button type="submit" class="button button-primary">Done</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="load-dialog" aria-labelledby="load-heading">
+    <form class="dialog-card" id="load-form">
+      <div class="dialog-head">
+        <h2 id="load-heading">Load embed</h2>
+        <button type="button" class="icon-button" data-action="close-dialog" aria-label="Close">×</button>
+      </div>
+      <p class="muted">Paste a copied embed, or the JSON object from inside it. This fills the form you are editing.</p>
+      <label class="stack" for="load-input">Embed or JSON
+        <textarea id="load-input" rows="12" spellcheck="false" placeholder='{"slug":"sales","title":"Sales Form", ...}'></textarea>
+      </label>
+      <p class="hint hint-error" id="load-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" class="button button-secondary" data-action="close-dialog">Cancel</button>
+        <button type="submit" class="button button-primary">Load into editor</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="embed-dialog" aria-labelledby="embed-heading">
+    <form method="dialog" class="dialog-card">
+      <div class="dialog-head">
+        <h2 id="embed-heading">Embed</h2>
+        <button type="button" class="icon-button" data-action="close-dialog" aria-label="Close">×</button>
+      </div>
+      <p class="muted">Paste this block where the form should appear. On the demo page, replace the <code>#ff-compose</code> block. On the contact page, replace the Microsoft Forms iframe only when that form should post to Power Automate.</p>
+      <textarea id="embed-output" rows="16" readonly spellcheck="false"></textarea>
+      <p class="hint" id="embed-status" role="status"></p>
+      <div class="dialog-actions">
+        <button type="button" class="button button-secondary" id="copy-again" data-action="copy-again">Copy again</button>
+        <button type="submit" class="button button-primary">Done</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="builder.js"></script>
+</body>
+</html>
